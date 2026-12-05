@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARWARD DRIFT — Vesper Reach Survey</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="STARWARD DRIFT: a top-down space exploration game"></canvas>
+
+<div id="hud">
+  <section id="status-panel" class="panel">
+    <div class="panel-title">LANTERN <span>· SURVEY SHIP</span></div>
+    <div class="meter"><span>FUEL</span><div class="track"><i id="fuel-bar"></i></div><b id="fuel-num">100</b></div>
+    <div class="meter"><span>HULL</span><div class="track"><i id="hull-bar"></i></div><b id="hull-num">100</b></div>
+    <div class="figures">
+      <div><small>SAMPLES</small><strong id="samples">0</strong></div>
+      <div><small>DISCOVERIES</small><strong id="discoveries">0/10</strong></div>
+      <div><small>DAY</small><strong id="day">1</strong></div>
+    </div>
+  </section>
+
+  <section id="log-panel" class="panel">
+    <div class="panel-title">DISCOVERY LOG <span>· LATEST</span></div>
+    <ol id="log-list"><li class="empty">No samples logged yet.</li></ol>
+  </section>
+
+  <section id="info-panel" class="panel hidden">
+    <div class="panel-title">SELECTED WORLD</div>
+    <h3 id="info-name">—</h3>
+    <div id="info-type" class="tag">—</div>
+    <div class="info-line"><span id="info-dist">—</span> <span id="info-status">—</span></div>
+    <p id="info-note">—</p>
+  </section>
+
+  <div id="banner" aria-live="polite">
+    <div id="banner-planet"></div>
+    <h2 id="banner-title"></h2>
+    <p id="banner-detail"></p>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="bottom-bar">
+    <button id="scan-btn" type="button">[E] SCAN</button>
+    <button id="mute-btn" type="button">[M] SOUND ON</button>
+    <span id="hint">W/↑ THRUST   A/D TURN   S BRAKE   E SCAN   CLICK TO SELECT</span>
+  </div>
+</div>
+
+<div id="title" class="overlay">
+  <div class="card">
+    <div class="eyebrow">DEEP SURVEY · VESPER REACH · SECTOR 07</div>
+    <h1>STARWARD<br><em>DRIFT</em></h1>
+    <p class="premise">Pilot the survey ship <strong>Lantern</strong> through the uncharted Vesper Reach. Chart ten strange worlds before the fuel runs out — and the drift takes you.</p>
+    <div class="controls">
+      <div><kbd>W</kbd> / <kbd>↑</kbd><span>THRUST</span></div>
+      <div><kbd>A</kbd> <kbd>D</kbd><span>TURN</span></div>
+      <div><kbd>S</kbd> / <kbd>↓</kbd><span>BRAKE</span></div>
+      <div><kbd>E</kbd><span>SCAN NEAR A WORLD</span></div>
+      <div><kbd>CLICK</kbd><span>SELECT A WORLD</span></div>
+      <div><kbd>M</kbd><span>MUTE</span></div>
+    </div>
+    <p class="note">Skim a gas giant's ring band for two seconds to refuel. Repair caches mend the hull.</p>
+    <div class="prompt">CLICK OR PRESS ENTER TO LAUNCH</div>
+  </div>
+</div>
+
+<div id="end" class="overlay hidden">
+  <div class="card end-card">
+    <div class="eyebrow">LANTERN · MISSION REPORT</div>
+    <h2 id="end-title">SECTOR CHARTED</h2>
+    <p id="end-sub"></p>
+    <div id="end-stats"></div>
+    <div id="end-rating"></div>
+    <div class="prompt">PRESS R TO FLY AGAIN</div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
